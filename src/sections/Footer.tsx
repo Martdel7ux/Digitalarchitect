@@ -1,3 +1,5 @@
+import { openShipped, SHIPPED } from '../components/Shipped';
+
 const LINKS = [
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/#about' },
@@ -8,7 +10,12 @@ export default function Footer() {
   return (
     <footer className="flex flex-col gap-3 px-2 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} Dela · The Digital Architect</p>
-      <ul className="flex gap-5">
+      <ul className="flex flex-wrap gap-5">
+        <li>
+          <button type="button" onClick={openShipped} className="transition-colors hover:text-ink">
+            {SHIPPED.title}
+          </button>
+        </li>
         {LINKS.map((l) => (
           <li key={l.href}>
             <a href={l.href} className="transition-colors hover:text-ink">

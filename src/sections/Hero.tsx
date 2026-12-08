@@ -1,6 +1,7 @@
 import { MapPin } from 'lucide-react';
 import { HERO, PROFILE } from '../data/content';
 import { Availability, Button } from '../components/ui';
+import { ShippedBubble } from '../components/Shipped';
 
 export default function Hero() {
   const words = HERO.headline.split(' ');
@@ -60,6 +61,7 @@ export default function Hero() {
           <MapPin size={15} strokeWidth={1.8} />
           {PROFILE.location}
         </span>
+        <ShippedBubble className="absolute right-4 top-4" />
       </div>
     </section>
   );

@@ -12,6 +12,7 @@ import Footer from './sections/Footer';
 import Dock from './components/Dock';
 import BuildPage from './pages/BuildPage';
 import { useReveal } from './components/ui';
+import { ShippedPlayer, ShippedPrompt } from './components/Shipped';
 import { BUILDS } from './data/content';
 
 // /building/<slug> shows that event's page; everything else is the home page.
@@ -30,7 +31,13 @@ export default function App() {
 
   useReveal();
 
-  if (build) return <BuildPage build={build} />;
+  if (build)
+    return (
+      <>
+        <BuildPage build={build} />
+        <ShippedPlayer />
+      </>
+    );
 
   return (
     <>
@@ -47,6 +54,8 @@ export default function App() {
         <Footer />
       </main>
       <Dock />
+      <ShippedPrompt />
+      <ShippedPlayer />
     </>
   );
 }
