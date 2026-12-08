@@ -340,15 +340,15 @@ export const BUILDS: Build[] = [
     title: 'Hommie launch night',
     kicker: 'App launch',
     summary:
-      'I organised the launch night for Hommie, my student-living app, and gave the first guests early access on iPhone and iPad.',
+      'I organised the launch night for Hommie, my student-living app. It’s now live on the App Store, with Android coming soon.',
     paragraphs: [
       'Hommie brings verified homes, compatible roommates, student events and a marketplace into one app: everything student living needs, in one place.',
-      'To launch it, I hosted an evening for the people it was built for. I walked the room through the product live, answered questions, and everyone there left with early access through Apple’s TestFlight.',
+      'To launch it, I hosted an evening for the people it was built for, walking the room through the product live and answering their questions. Hommie is now live on the App Store for iPhone and iPad, and the Android version is coming soon.',
     ],
     facts: [
       { label: 'Event', value: 'Launch night' },
-      { label: 'Platform', value: 'iPhone & iPad' },
-      { label: 'Access', value: 'TestFlight early access' },
+      { label: 'Platforms', value: 'iPhone, iPad & Android' },
+      { label: 'Availability', value: 'App Store now · Android soon' },
     ],
     link: { label: 'hommieapp.com', href: 'https://hommieapp.com/' },
     photos: [
