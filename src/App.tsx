@@ -1,31 +1,52 @@
 import { useEffect } from 'react';
-import HeroSection from './sections/HeroSection';
-import GetToKnowMe from './sections/GetToKnowMe';
-import HowIWork from './sections/HowIWork';
-import WhatIBring from './sections/WhatIBring';
-import ProjectsScroll from './sections/ProjectsScroll';
-import MyThoughts from './sections/MyThoughts';
-import LetsCook from './sections/LetsCook';
-import LetsConnect from './sections/LetsConnect';
+import Hero from './sections/Hero';
+import StatTiles from './sections/StatTiles';
+import Clients from './sections/Clients';
+import Work from './sections/Work';
+import Building from './sections/Building';
+import About from './sections/About';
+import Services from './sections/Services';
+import Writing from './sections/Writing';
+import Contact from './sections/Contact';
+import Footer from './sections/Footer';
+import Dock from './components/Dock';
+import BuildPage from './pages/BuildPage';
+import { useReveal } from './components/ui';
+import { BUILDS } from './data/content';
+
+// /building/<slug> shows that event's page; everything else is the home page.
+const slug = window.location.pathname.match(/^\/building\/([^/]+)\/?$/)?.[1];
+const build = slug ? BUILDS.find((b) => b.slug === slug) : undefined;
 
 export default function App() {
-  // Always open at the top — don't let the browser restore a prior scroll
-  // position or any mount-time layout shift land the visitor mid-page.
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
+    const id = window.location.hash.slice(1);
+    // Arriving from another page with a #section: jump to it once it exists.
+    const target = id ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, []);
 
+  useReveal();
+
+  if (build) return <BuildPage build={build} />;
+
   return (
-    <main style={{ background: '#0C0C0C', overflowX: 'clip' }}>
-      <HeroSection />
-      <GetToKnowMe />
-      <HowIWork />
-      <WhatIBring />
-      <ProjectsScroll />
-      <MyThoughts />
-      <LetsCook />
-      <LetsConnect />
-    </main>
+    <>
+      <main className="mx-auto flex max-w-page flex-col gap-4 px-4 pb-28 pt-4 sm:pb-32">
+        <Hero />
+        <StatTiles />
+        <Clients />
+        <Work />
+        <Building />
+        <About />
+        <Services />
+        <Writing />
+        <Contact />
+        <Footer />
+      </main>
+      <Dock />
+    </>
   );
 }
