@@ -358,6 +358,13 @@ export const BUILDS: Build[] = [
       hommie(4, 'A guest holding the Get Hommie on your phone flyer'),
       hommie(5, 'In conversation with a guest beside the demo laptop'),
       hommie(6, 'The audience applauding'),
+      hommie(7, 'Guests listening by the windows'),
+      hommie(8, 'Taking a selfie with the guests'),
+      hommie(9, 'A guest asking a question'),
+      hommie(10, 'Guests following along at a table'),
+      hommie(11, 'Guests listening to the presentation'),
+      hommie(12, 'Walking through the Find a Home screen'),
+      hommie(13, 'Presenting the events feature'),
     ],
   },
 ];
