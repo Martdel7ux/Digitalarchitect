@@ -6,6 +6,7 @@ import Work from './sections/Work';
 import Building from './sections/Building';
 import About from './sections/About';
 import Services from './sections/Services';
+import Testimonials from './sections/Testimonials';
 import Writing from './sections/Writing';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
@@ -49,6 +50,7 @@ export default function App() {
         <Building />
         <About />
         <Services />
+        <Testimonials />
         <Writing />
         <Contact />
         <Footer />

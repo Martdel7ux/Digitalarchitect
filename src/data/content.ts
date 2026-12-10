@@ -67,9 +67,10 @@ export const PROJECTS: Project[] = [
     description:
       'A website for a Ghanaian electrical engineering firm, presenting its services, projects, team, client testimonials and product showroom.',
     year: '2026',
-    tags: ['Website', 'Web design'],
+    tags: ['Website', 'HTML', 'CSS'],
     images: ['/project-5-chrisamol.jpg'],
     fullBleed: true,
+    github: 'https://github.com/Martdel7ux/Chrisamol-Global-ventures',
     href: 'https://www.chrisamolglobalventures.com/',
   },
   {
@@ -92,9 +93,10 @@ export const PROJECTS: Project[] = [
     description:
       'A landing page for the Certificate in Legal Teaching & Academic Practice, built to market the course and drive enrolments.',
     year: '2026',
-    tags: ['Website', 'WordPress'],
+    tags: ['Website', 'HTML', 'CSS'],
     images: ['/project-3-cltap.jpg'],
     fullBleed: true,
+    github: 'https://github.com/Martdel7ux/CLTAP-website',
     href: 'https://cltap.cy/',
   },
   {
@@ -368,3 +370,17 @@ export const BUILDS: Build[] = [
     ],
   },
 ];
+
+/* ------------------------------ Testimonials ------------------------------ */
+// Real client words only, added with each client's approval.
+// The section stays hidden until at least one entry is here.
+
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role: string; // e.g. 'Director, CLTAP'
+  project?: string; // matches a project name, shown as a tag
+  photo?: string; // optional headshot in /public
+};
+
+export const TESTIMONIALS: Testimonial[] = [];
