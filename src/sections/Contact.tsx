@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { CONTACT, PROFILE, SOCIALS } from '../data/content';
-import { Availability, Button } from '../components/ui';
+import { Button } from '../components/ui';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -79,7 +79,6 @@ export default function Contact() {
                 />
                 <p className="text-sm text-white/60">Let&apos;s talk about your project</p>
               </div>
-              <Availability>{PROFILE.availability}</Availability>
             </div>
             <h2 className="text-[clamp(2.4rem,5.5vw,60px)] leading-[1.02] tracking-[-0.04em] text-white">
               {CONTACT.heading}

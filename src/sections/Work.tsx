@@ -1,8 +1,8 @@
-import { useCallback, useState } from 'react';
-import { ArrowUpRight, Github, Images } from 'lucide-react';
-import { PROJECTS, type Project } from '../data/content';
-import { SectionHeader } from '../components/ui';
-import Lightbox from '../components/Lightbox';
+import { useCallback, useState } from "react";
+import { ArrowUpRight, Github, Images } from "lucide-react";
+import { PROJECTS, type Project } from "../data/content";
+import { SectionHeader } from "../components/ui";
+import Lightbox from "../components/Lightbox";
 
 function Tags({ tags }: { tags: string[] }) {
   return (
@@ -60,7 +60,7 @@ function Cover({
       type="button"
       onClick={onOpen}
       aria-label={`View ${project.name} images`}
-      className={`group/cover relative flex w-full items-center justify-center overflow-hidden rounded-[22px] bg-soft ${project.fullBleed ? '' : 'p-4 sm:p-6'} ${aspect}`}
+      className={`group/cover relative flex w-full items-center justify-center overflow-hidden rounded-[22px] bg-soft ${project.fullBleed ? "" : "p-4 sm:p-6"} ${aspect}`}
     >
       <img
         src={project.images[0]}
@@ -69,13 +69,13 @@ function Cover({
         draggable={false}
         className={`transition-transform ${
           project.fullBleed
-            ? 'absolute inset-0 h-full w-full object-cover'
-            : 'max-h-full max-w-full rounded-xl object-contain shadow-[0_12px_32px_-12px_rgba(20,20,19,0.25)]'
+            ? "absolute inset-0 h-full w-full object-cover"
+            : "max-h-full max-w-full rounded-xl object-contain shadow-[0_12px_32px_-12px_rgba(20,20,19,0.25)]"
         } duration-500 ease-out group-hover/cover:scale-[1.02]`}
       />
       <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/cover:opacity-100 group-focus-visible/cover:opacity-100">
         <Images size={14} strokeWidth={1.8} />
-        {extra > 0 ? `View ${extra + 1} images` : 'View image'}
+        {extra > 0 ? `View ${extra + 1} images` : "View image"}
       </span>
     </button>
   );
@@ -95,14 +95,24 @@ export default function Work() {
 
       {/* Featured */}
       <article data-reveal className="card flex flex-col gap-3 p-3">
-        <Cover project={featured} aspect="aspect-[4/3] sm:aspect-[2/1]" onOpen={() => setOpen(featured)} />
+        <Cover
+          project={featured}
+          aspect="aspect-[4/3] sm:aspect-[2/1]"
+          onOpen={() => setOpen(featured)}
+        />
         <div className="flex flex-col gap-5 p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
           <div className="max-w-[560px]">
             <div className="flex items-baseline gap-3">
-              <h3 className="text-[26px] leading-[30px] tracking-[-0.03em]">{featured.name}</h3>
-              <span className="text-sm font-medium text-faint">{featured.year}</span>
+              <h3 className="text-[26px] leading-[30px] tracking-[-0.03em]">
+                {featured.name}
+              </h3>
+              <span className="text-sm font-medium text-faint">
+                {featured.year}
+              </span>
             </div>
-            <p className="mt-2 text-base leading-6 text-muted">{featured.description}</p>
+            <p className="mt-2 text-base leading-6 text-muted">
+              {featured.description}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:justify-end">
             <Tags tags={featured.tags} />
@@ -114,34 +124,55 @@ export default function Work() {
       {/* Grid */}
       {/* 3 columns when the cards fill whole rows of 3, otherwise 2 */}
       <div
-        className={`grid gap-4 sm:grid-cols-2 ${rest.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`}
+        className={`grid gap-4 sm:grid-cols-2 ${rest.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}
       >
-        {rest.map((p, i) => (
-          <article
-            key={p.slug}
-            data-reveal
-            style={{ transitionDelay: `${i * 70}ms` }}
-            className="card flex flex-col gap-3 p-3"
-          >
-            <Cover project={p} aspect="aspect-[4/3]" onOpen={() => setOpen(p)} />
-            <div className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-baseline gap-3">
-                  <h3 className="text-[26px] leading-[30px] tracking-[-0.03em]">{p.name}</h3>
-                  <span className="text-sm font-medium text-faint">{p.year}</span>
+        {rest.map((p, i) => {
+          // In the 2-column layout, an odd card out at the end spans the full row.
+          const wide =
+            rest.length % 3 !== 0 &&
+            rest.length % 2 === 1 &&
+            i === rest.length - 1;
+          return (
+            <article
+              key={p.slug}
+              data-reveal
+              style={{ transitionDelay: `${i * 70}ms` }}
+              className={`card flex flex-col gap-3 p-3 ${wide ? "sm:col-span-2" : ""}`}
+            >
+              <Cover
+                project={p}
+                aspect={wide ? "aspect-[4/3] sm:aspect-[2/1]" : "aspect-[4/3]"}
+                onOpen={() => setOpen(p)}
+              />
+              <div className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-baseline gap-3">
+                    <h3 className="text-[26px] leading-[30px] tracking-[-0.03em]">
+                      {p.name}
+                    </h3>
+                    <span className="text-sm font-medium text-faint">
+                      {p.year}
+                    </span>
+                  </div>
+                  <Links project={p} />
                 </div>
-                <Links project={p} />
+                <p className="text-base leading-6 text-muted">
+                  {p.description}
+                </p>
+                <div className="mt-auto">
+                  <Tags tags={p.tags} />
+                </div>
               </div>
-              <p className="text-base leading-6 text-muted">{p.description}</p>
-              <div className="mt-auto">
-                <Tags tags={p.tags} />
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
-      <Lightbox images={open?.images ?? null} title={open?.name} onClose={close} />
+      <Lightbox
+        images={open?.images ?? null}
+        title={open?.name}
+        onClose={close}
+      />
     </section>
   );
 }

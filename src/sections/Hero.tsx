@@ -1,6 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { HERO, PROFILE } from '../data/content';
-import { Availability, Button } from '../components/ui';
+import { Button } from '../components/ui';
 import { ShippedBubble } from '../components/Shipped';
 
 export default function Hero() {
@@ -22,7 +22,6 @@ export default function Hero() {
               <p className="text-sm text-muted">{PROFILE.role}</p>
             </div>
           </div>
-          <Availability>{PROFILE.availability}</Availability>
         </div>
 
         <div className="flex flex-col gap-6">

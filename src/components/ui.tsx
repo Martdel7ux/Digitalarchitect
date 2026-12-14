@@ -41,24 +41,6 @@ export function Button({
   );
 }
 
-/* ---------------------------- Availability ----------------------------- */
-
-export function Availability({ children, small }: { children: ReactNode; small?: boolean }) {
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center gap-2 rounded-full bg-mint font-medium text-forest ${
-        small ? 'px-2 py-1 text-xs' : 'px-3 py-2 text-sm'
-      }`}
-    >
-      <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-60 motion-reduce:hidden" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-leaf" />
-      </span>
-      {children}
-    </span>
-  );
-}
-
 /* --------------------------- Section header ---------------------------- */
 
 export function SectionHeader({

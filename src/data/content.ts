@@ -9,7 +9,6 @@ export const PROFILE = {
   location: 'Nicosia, CY',
   locationLong: 'Nicosia, Cyprus',
   timezone: 'Europe/Nicosia',
-  availability: 'Open to new projects',
   portrait: '/dela-portrait.png',
 };
 
@@ -72,6 +71,18 @@ export const PROJECTS: Project[] = [
     fullBleed: true,
     github: 'https://github.com/Martdel7ux/Chrisamol-Global-ventures',
     href: 'https://www.chrisamolglobalventures.com/',
+  },
+  {
+    slug: 'phibek',
+    name: 'Phibek Ltd',
+    client: 'Phibek Enterprise Limited',
+    description:
+      'A website for a Ghanaian construction and boat-manufacturing firm, presenting its building, civil engineering, electrical and marine work.',
+    year: '2026',
+    tags: ['Website', 'WordPress'],
+    images: ['/project-6-phibek.jpg'],
+    fullBleed: true,
+    href: 'https://phibekltd.com/',
   },
   {
     slug: 'sci',
