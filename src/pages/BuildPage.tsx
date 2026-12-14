@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react';
-import { CONTACT, type Build } from '../data/content';
+import { ArrowUpRight } from 'lucide-react';
+import { type Build } from '../data/content';
 import Lightbox from '../components/Lightbox';
 import Footer from '../sections/Footer';
+import PageBar from '../components/PageBar';
 
 export default function BuildPage({ build }: { build: Build }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -17,26 +18,7 @@ export default function BuildPage({ build }: { build: Build }) {
   return (
     <>
       <main className="mx-auto flex max-w-page flex-col gap-4 px-4 pb-16 pt-4">
-        {/* Top bar */}
-        <nav className="flex items-center justify-between gap-3">
-          <a
-            href="/#building"
-            className="inline-flex h-[46px] items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-soft"
-          >
-            <ArrowLeft size={16} strokeWidth={1.8} />
-            Back to portfolio
-          </a>
-          <a
-            href={CONTACT.calendly}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-[46px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-black"
-          >
-            <CalendarDays size={16} strokeWidth={1.8} />
-            <span className="hidden sm:inline">Book a call</span>
-            <span className="sm:hidden">Book</span>
-          </a>
-        </nav>
+        <PageBar back="/#building" label="Back to portfolio" />
 
         {/* Intro */}
         <header data-reveal className="card grid gap-10 p-7 sm:p-10 lg:grid-cols-5">

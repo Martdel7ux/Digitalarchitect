@@ -1,6 +1,6 @@
 import { GitMerge, MessageCircle, Quote, Rocket } from 'lucide-react';
 import { ABOUT, PRINCIPLES } from '../data/content';
-import { SectionHeader } from '../components/ui';
+import { Button, SectionHeader } from '../components/ui';
 
 const ICONS = { merge: GitMerge, rocket: Rocket, chat: MessageCircle };
 
@@ -24,6 +24,9 @@ export default function About() {
                 </p>
               ))}
             </div>
+            <Button href="/about" className="w-fit">
+              Get to know me
+            </Button>
           </div>
           <dl className="grid gap-5 border-t border-soft pt-6 sm:grid-cols-3">
             {ABOUT.facts.map((f) => (

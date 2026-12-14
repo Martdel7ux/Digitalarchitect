@@ -1,8 +1,8 @@
 import { openShipped, SHIPPED } from '../components/Shipped';
 
 const LINKS = [
-  { label: 'Work', href: '/#work' },
-  { label: 'About', href: '/#about' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/#contact' },
 ];
 

@@ -83,18 +83,14 @@ function Cover({
   );
 }
 
-export default function Work() {
+/** The first project as a wide featured card, the rest in a grid below. */
+export function ProjectList({ projects }: { projects: Project[] }) {
   const [open, setOpen] = useState<Project | null>(null);
   const close = useCallback(() => setOpen(null), []);
-  const [featured, ...rest] = PROJECTS;
+  const [featured, ...rest] = projects;
 
   return (
-    <section id="work" className="flex scroll-mt-4 flex-col gap-4">
-      <SectionHeader
-        title="Selected work"
-        text="Recent projects across web apps, marketing sites and e-commerce. I designed and built every one of them."
-      />
-
+    <>
       {/* Featured */}
       <article data-reveal className="card flex flex-col gap-3 p-3">
         <Cover
@@ -175,6 +171,32 @@ export default function Work() {
         title={open?.name}
         onClose={close}
       />
+    </>
+  );
+}
+
+/** Home page preview: the first few projects and a link to the full portfolio. */
+export default function Work({ limit = 3 }: { limit?: number }) {
+  return (
+    <section id="work" className="flex scroll-mt-4 flex-col gap-4">
+      <SectionHeader
+        title="Selected work"
+        text="Recent projects across web apps, marketing sites and e-commerce. I designed and built every one of them."
+      />
+      <ProjectList projects={PROJECTS.slice(0, limit)} />
+      {PROJECTS.length > limit && (
+        <div data-reveal className="flex justify-center pt-4">
+          <a
+            href="/portfolio"
+            className="group inline-flex h-[52px] items-center gap-3 rounded-full bg-ink pl-6 pr-2 text-[15px] font-medium text-white transition-colors hover:bg-black"
+          >
+            View more
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-xs tabular-nums transition-colors group-hover:bg-white/20">
+              +{PROJECTS.length - limit}
+            </span>
+          </a>
+        </div>
+      )}
     </section>
   );
 }

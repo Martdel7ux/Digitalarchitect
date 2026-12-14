@@ -345,7 +345,12 @@ export const SOCIALS = [
 /* ------------------------------ Building stuff ------------------------------ */
 // Things built and run outside client work. Each entry gets its own page at /building/<slug>.
 
-export type Photo = { src: string; thumb: string; alt: string };
+export type Photo = {
+  src: string;
+  thumb: string;
+  alt: string;
+  focus?: string; // CSS object-position when the photo is cropped, e.g. '60% 40%'
+};
 
 export type Build = {
   slug: string;
@@ -411,3 +416,42 @@ export type Testimonial = {
 };
 
 export const TESTIMONIALS: Testimonial[] = [];
+
+/* ------------------------------ About page (/about) ------------------------------ */
+// The long-form "Get to know me" page. Replace `story` with the detailed write-up;
+// each string is one paragraph, and an entry with `heading` starts a new part.
+
+export const ABOUT_PAGE = {
+  intro: ABOUT.statement + ABOUT.statementMuted,
+  story: [
+    {
+      heading: 'A little about me.',
+      paragraphs: [
+        "Hey, I'm Dela. I'm a developer, digital builder, and someone who has always been fascinated by the idea of turning thoughts into something real.",
+        'My journey into technology started with curiosity. What began as an interest in how websites work gradually grew into a passion for building digital experiences, solving problems, and exploring what technology makes possible.',
+        "Over the years, I've had the opportunity to work with different businesses, build websites and applications, experiment with new technologies, and bring ideas to life. I've also developed an interest in the bigger picture of product development: understanding people, identifying problems, and creating solutions that actually make a difference.",
+        "I'm currently studying Management Information Systems, which has given me a perspective that goes beyond just writing code. I enjoy sitting at the intersection of technology, business, and creativity.",
+        "I'm naturally curious, always experimenting, and rarely satisfied with knowing just enough. Whether I'm working on a client project, building something of my own, or exploring a new tool, I enjoy the process of learning, creating, and figuring things out.",
+      ],
+    },
+  ] as { heading: string; paragraphs: string[] }[],
+  closing: "Ultimately, I just love building things. And I believe I'm only getting started.",
+  photos: [
+    {
+      src: '/about/02.jpg',
+      thumb: '/about/02-sm.jpg',
+      alt: 'Talking with guests at the Hommie launch',
+      focus: '52% 45%',
+    },
+    {
+      src: '/about/03.jpg',
+      thumb: '/about/03-sm.jpg',
+      alt: 'Presenting Hommie at its launch night',
+    },
+    {
+      src: '/about/01.jpg',
+      thumb: '/about/01-sm.jpg',
+      alt: 'Speaking on stage at the University of Nicosia',
+    },
+  ] as Photo[],
+};

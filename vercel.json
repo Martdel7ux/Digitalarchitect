@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/building/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/portfolio", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/building/(.*)", "destination": "/index.html" }
+  ]
 }
