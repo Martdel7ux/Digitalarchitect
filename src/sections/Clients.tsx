@@ -9,7 +9,7 @@ const STYLES = [
 ];
 
 export default function Clients() {
-  const names = [...new Set(PROJECTS.map((p) => p.client))];
+  const names = [...new Set(PROJECTS.filter((p) => !p.own).map((p) => p.client))];
   // Repeat enough times to fill wide screens, then duplicate for a seamless loop.
   const row = Array.from({ length: 3 }, () => names).flat();
 

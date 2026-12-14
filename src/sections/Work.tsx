@@ -60,7 +60,7 @@ function Cover({
       type="button"
       onClick={onOpen}
       aria-label={`View ${project.name} images`}
-      className={`group/cover relative flex w-full items-center justify-center overflow-hidden rounded-[22px] bg-soft ${project.fullBleed ? "" : "p-4 sm:p-6"} ${aspect}`}
+      className={`group/cover relative flex w-full items-center justify-center overflow-hidden rounded-[22px] bg-soft ${project.fullBleed ? "" : project.cutout ? "p-2" : "p-4 sm:p-6"} ${aspect}`}
     >
       <img
         src={project.images[0]}
@@ -70,7 +70,9 @@ function Cover({
         className={`transition-transform ${
           project.fullBleed
             ? "absolute inset-0 h-full w-full object-cover"
-            : "max-h-full max-w-full rounded-xl object-contain shadow-[0_12px_32px_-12px_rgba(20,20,19,0.25)]"
+            : project.cutout
+              ? "max-h-full max-w-full object-contain"
+              : "max-h-full max-w-full rounded-xl object-contain shadow-[0_12px_32px_-12px_rgba(20,20,19,0.25)]"
         } duration-500 ease-out group-hover/cover:scale-[1.02]`}
       />
       <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/cover:opacity-100 group-focus-visible/cover:opacity-100">

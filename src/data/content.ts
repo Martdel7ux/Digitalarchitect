@@ -35,6 +35,8 @@ export type Project = {
   tags: string[];
   images: string[]; // images[0] is the cover
   fullBleed?: boolean; // cover is a full mockup that should fill its frame
+  cutout?: boolean; // cover already sits on the card colour: no frame or shadow
+  own?: boolean; // my own product, so not listed among clients
   github?: string;
   href?: string;
 };
@@ -58,6 +60,20 @@ export const PROJECTS: Project[] = [
     ],
     fullBleed: true,
     github: 'https://github.com/Martdel7ux/AccommodationOfficeDashboard',
+  },
+  {
+    slug: 'hommie',
+    name: 'Hommie',
+    client: 'Hommie',
+    own: true,
+    description:
+      'My own student-living app: verified homes, roommate matching, student events and a marketplace in one place. Live on the App Store, Android coming soon.',
+    year: '2026',
+    tags: ['Mobile app', 'React Native', 'Expo', 'Supabase'],
+    images: ['/project-7-hommie.jpg'],
+    cutout: true,
+    github: 'https://github.com/Martdel7ux/HommieApp',
+    href: 'https://apps.apple.com/us/app/hommie-platform/id6811326854',
   },
   {
     slug: 'chrisamol',
